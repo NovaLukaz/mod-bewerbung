@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Moderator Bewerbung</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f0f0f;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container */
+.container {
+    width: 700px;
+    background: #1a1a1a;
+    padding: 30px 30px 70px 30px;
+    border-radius: 20px;
+    position: relative;
+}
+
+/* Titel */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Inputs */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    margin-bottom: 6px;
+    display: block;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background: #2a2a2a;
+    color: white;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: 120px;
+}
+
+/* Grid für Situationen */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Bilder */
+img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* Seiten */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* Navigation Buttons */
+.next-btn, .prev-btn {
+    position: absolute;
+    bottom: 20px;
+    background: #5865F2;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    color: white;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.next-btn:hover, .prev-btn:hover {
+    background: #4752c4;
+    transform: translateY(-2px);
+}
+
+.next-btn {
+    right: 20px;
+}
+
+.prev-btn {
+    left: 20px;
+}
+
+/* Submit */
+.submit {
+    margin-top: 20px;
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    background: #5865F2;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background: #4752c4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Seite 1 -->
+<div id="page1" class="page active">
+    <h1>Moderator Bewerbung</h1>
+
+    <div class="form-group">
+        <label>Twitch Name:</label>
+        <input type="text">
+    </div>
+
+    <div class="form-group">
+        <label>Alter:</label>
+        <input type="number">
+    </div>
+
+    <div class="form-group">
+        <label>Watchtime bei Traum2 (!wt im Chat):</label>
+        <input type="text">
+    </div>
+
+    <div class="form-group">
+        <label>Erfahrungen als Twitchmod?</label>
+        <textarea></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Warum möchtest du ins Mod-Team?</label>
+        <textarea></textarea>
+    </div>
+
+    <button class="next-btn" onclick="nextPage(2)">
+        Zu Seite 2 →
+    </button>
+</div>
+
+<!-- Seite 2 -->
+<div id="page2" class="page">
+    <h1>Situationen</h1>
+
+    <div class="grid">
+
+        <div>
+            <img src="bild1.png" alt="Situation 1">
+            <textarea placeholder="Wie würdest du reagieren?"></textarea>
+        </div>
+
+        <div>
+            <img src="bild2.png" alt="Situation 2">
+            <textarea placeholder="Wie würdest du reagieren?"></textarea>
+        </div>
+
+        <div>
+            <img src="bild3.png" alt="Situation 3">
+            <textarea placeholder="Wie würdest du reagieren?"></textarea>
+        </div>
+
+        <div>
+            <img src="bild4.png" alt="Situation 4">
+            <textarea placeholder="Wie würdest du reagieren?"></textarea>
+        </div>
+
+    </div>
+
+    <button class="prev-btn" onclick="nextPage(1)">
+        ← Zurück
+    </button>
+
+    <button class="submit">
+        Bewerbung absenden
+    </button>
+</div>
+
+</div>
+
+<script>
+function nextPage(pageNumber) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+    document.getElementById("page" + pageNumber).classList.add("active");
+}
+</script>
+
+</body>
+</html>
